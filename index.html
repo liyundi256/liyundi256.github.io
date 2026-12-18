@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wilson LI · 个人主页 · Personal homepage">
+<title>Wilson LI · 个人主页</title>
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+<header>
+  <a class="brand" href="#home"><img src="leaf.svg" width="39" height="39" alt="">Wilson LI</a>
+  <div class="lang"><button type="button" aria-label="中文" aria-pressed="true" data-locale="zh-CN">中</button>/<button type="button" aria-label="English" aria-pressed="false" data-locale="en">EN</button></div>
+</header>
+<main>
+  <section class="hero">
+    <figure>
+      <a href="mylnu.html#chongshan/礼堂"><img src="cs-auditorium.webp" alt="崇山校区礼堂" fetchpriority="high"></a>
+      <figcaption><span class="cn">崇山校区 · 礼堂</span><span class="en">Auditorium · Chongshan</span><span>myLNU</span></figcaption>
+    </figure>
+    <div>
+      <div class="kicker"><span class="cn">个人主页</span><span class="en">Personal homepage</span></div>
+      <h1>Wilson LI</h1>
+      <a class="link" href="mylnu.html"><span class="cn">进入辽大漫游 · myLNU</span><span class="en">Explore myLNU</span></a>
+    </div>
+  </section>
+</main>
+<script>
+const options = document.querySelectorAll('[data-locale]')
+function setLanguage(locale) {
+  document.documentElement.lang = locale
+  const english = locale === 'en'
+  document.title = english ? 'Wilson LI · Home' : 'Wilson LI · 个人主页'
+  document.querySelector('.hero img').alt = english ? 'Chongshan Campus Auditorium' : '崇山校区礼堂'
+  for (const item of options) item.setAttribute('aria-pressed', item.dataset.locale === locale)
+  try { localStorage.setItem('wilson.locale',locale) } catch {}
+}
+for (const item of options) item.onclick = () => setLanguage(item.dataset.locale)
+try { if (localStorage.getItem('wilson.locale') === 'en') setLanguage('en') } catch {}
+</script>
+</body>
+</html>
