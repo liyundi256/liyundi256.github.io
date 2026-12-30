@@ -3580,8 +3580,13 @@ function gate(x, z, n, a = 0, style = 'arch') {
     b(0, 0, 9.161, 22.92, 5.12, 0.137, 0xf7efe5)
     b(0, 0, 9.752, 23.53, 5.76, 0.135, 0x443b32)
     b(3.16, 1.81, 3.615, 1.73, 0.225, 5.5, 0xfbf9ed)
-    for (let [i, t] of [...'辽宁大学'].entries())
-      s(t, 3.16, 1.939, 5.47 - i * 1.26, 1.31, 1.26, 'transparent', '#272c2c')
+    const main=local(x,z)
+    for(const k of [-1,1]){
+      b(3.16+k*.839,1.946,3.615,.036,.043,5.49,0xad925d)
+      b(3.16,1.946,3.615+k*2.725,1.712,.043,.036,0xad925d)
+      for(const j of [-1,1])main.o(ball,3.16+k*.76,1.966,3.615+j*2.627,.061,.046,.061,0x8a7756)
+    }
+    campusLetters(main,3.16,1.961,3.628,1.42,5.08,true)
     group.pitch = 0.285
     group.soloPitch = 0.235
     banner(x, z, 10, 8)
@@ -3594,7 +3599,28 @@ function gate(x, z, n, a = 0, style = 'arch') {
     }
     b(-11, 2, 1.8, 5, 3, 3.6, cream)
     b(-11, 2, 3.9, 6, 4, 0.6, slate)
-    b(-11, 3.54, 2.23, 4, 0.24, 1.33, 0x4d707a)
+    const east=local(x,z,a)
+    curtain(east,-11,3.55,2.124,4.149,1.537,4,1,'steel',0x445653,.08)
+    b(-11,3.64,1.343,4.35,.362,.124,0xbebaae)
+    b(-11,3.66,3.324,4.733,.687,.096,0x41514c)
+    for(const k of [-1,1]){
+      b(k*8,0,.52,3.14,3.62,.967,0x999284)
+      for(let j=0;j<5;j++)b(k*8,0,1.15+j*.746,3.027,3.525,.029,0xb7a997)
+      for(const h of [4.524,4.682])b(k*8,0,h,3.34,3.84,.087,0xcabc9d)
+      b(k*8,1.82,4.146,.375,.186,.758,0x344043)
+      b(k*8,1.947,4.146,.279,.081,.549,0xffe8b3)
+      for(let j of [-1,1])b(k*8,1.996,4.146+j*.313,.416,.227,.081,0x434541)
+      b(k*4.644,0,.194,3.79,9.64,.136,0xb9b4a9)
+      for(let j=-5;j<=5;j++)b(k*4.644,j*.814,.264,3.757,.021,.007,0x8d8d87)
+      b(k*3.076,0,.269,.155,9.57,.023,0xe5be60)
+      campusLane(east,k*4.63,.24,.265,1.407,3)
+      campusFence(east,k*2.94,.21,.236,4.31)
+    }
+    b(8,1.812,2.377,2.03,.104,.891,0x1d4d71)
+    s('小东门',8,1.877,2.374,1.93,.768,'#19476a','#fffdf3')
+    b(-8,1.822,2.311,1.022,.157,2.949,0xece4cf)
+    campusLetters(east,-8,1.919,2.311,.96,2.81,true)
+    group.angle=1.52;group.pitch=.225;group.soloPitch=.21
   }
   end()
 }
@@ -4372,7 +4398,14 @@ function splitEntry(x, z) {
       b(lane, 0.51, 0.874, 0.256, 1.657, 1.082, 0xb2babb)
       b(lane, 0.511, 1.478, 0.267, 1.661, 0.15, 0x414e50)
       b(lane, 1.34, 1.231, 0.118, 0.026, 0.066, 0x6ad2a1)
-      b(lane, 0.84, 1.681, 0.173, 0.152, 0.353, metal)
+      campusReader(local(x,z),lane,.947,1.553)
+      campusReader(local(x,z),lane,.013,1.553,true)
+      b(lane,.51,.388,.294,1.712,.12,metal)
+      for(const dir of [-1,1]){
+        b(lane, .511+dir*.839,1.201,.182,.032,.228,metal)
+        b(lane, .511+dir*.861,1.213,.122,.014,.041,0x64ecaa)
+        b(lane+dir*.136,.511,1.346,.016,1.64,.037,0x6d999c)
+      }
       if (j !== 2) {
         // The central pedestrian lanes are folded parallel to their housings.
         const open = j === -1 || j === 0
@@ -4457,6 +4490,12 @@ function chongGateDetail(x,z){
   // Recessed lane lights in the soffit and a low striped speed hump.
   for(let lane=-1;lane<=1;lane++){
     const u=lane*5.44
+    l.b(u,2.444,6.808,1.19,.19,.49,0x353b3b)
+    l.s(lane===0?'↓':'—',u,2.551,6.808,.91,.42,'#14201e',lane===0?'#56ffa2':'#ff6453')
+    l.b(u-1.867,1.572,1.732,.096,.095,.632,steel)
+    l.b(u-1.867,1.642,2.084,.383,.44,.297,0xc8cdc8)
+    l.b(u-1.867,1.868,2.084,.31,.026,.214,0x1e2827)
+    l.b(u-1.867,1.671,2.252,.432,.582,.045,0xe5e4d8)
     l.b(u,2.056,7.14,.795,.768,.127,shadow)
     l.b(u,2.086,7.068,.606,.628,.052,0xffedcd)
     for(let i=-4;i<=4;i++)l.b(u+i*.393,5.934,.349,.391,.402,.052,i%2===0?0x363632:0xefba2e)
@@ -4552,6 +4591,113 @@ function puheWelcome(){
   l.b(-2.051,3.068,2.798,.639,.099,.048,0x296663)
   l.b(-2.051,3.029,1.243,.682,.369,.084,0xb7b1a4)
   welcomePlates(l,-.649,3.565,2.819)
+}
+
+// Cast lettering. Four separate alpha silhouettes from the university masthead
+// (https://www.lnu.edu.cn/images/logo.png), sampled once at build time.
+function campusLetters(l,u,v,y,width,height,vertical=false){
+  const glyphs=[{"w":50,"h":43,"runs":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPhp2OFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ9X///8mAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJn8////9SEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACPK///////1FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEvf////////h5MwUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////4iQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABS/f////////////+8AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAK+z/////////////+mEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAADEyMVDR8wSWPO/////////////+RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAt25wAEcvp9uzk8/7////////////////EIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGNr/9BQO1f///////////////8b8////XgsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAy7////jwAcov////////////+FQf7///87AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADoP/////WAQAAZen//v//////wQKs////+kEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJb/83KS/1IAAAAANHzN/////+0cX////78wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABq/+5IAA9LAAAAAoXN6/3/////XDfx////wKawsj4AAAAAAAAAAAAAAAAAAAAAAAAAAKz/TwAAAAAAAAB//////////7dL6P//////////uwMAAAAAAAAAAAAAAAAAAAAAAAAAuP8fAAAAAAAAAIv////////5PEKO///////////MBQAAAAAAAAAAAAAAAAAAAAAABI73/i4AAAAAAAAACJL3/////9QCAFrd+///////1C8AAAAAAAAAAAAAAAAAAAAAAAADzP/+JwAAAAAAAAAAIe3/////eQAAABGB//6wp4EXAAAAAAAAAAAAAAAAAAAAAAAAAACz//+EAAAAAAAAAFfj/////94JKajDzuL//ncAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFn3//+sIgAAAACB////////SGnk/////////mMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANn////MBQAAU////////4RV////////////ngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ5f///+IIAA7T//////+qAEm5mkyx//////9oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHP/////zQUAJv7//////olxbjQWevD//////0EAAAAAAAAAAAAAAAAAAAAAAAAAAAAArf///+U8AAACoP//////////8/D///////+7BQAAAAAAAAAAAAAAAAAAAAAAAAAAAACv////rwAAAABm/////////////ML6////6iEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsH///+yAAAAAEj//9aF/P///7MjQfr///hVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa8P///7IAAAAAEvGvFQv0////onPq////uwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH2////sQAAAAAMXwAAAIT///////////92AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI/b///+vAAAAAAAAAAAAAcb////////+rhsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAn+f///7AAAAAAAAACMjMPFMf//////2gAAQgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH8////iAAAAAAABJr//9Q3DWfZ////IyDU3NRRAAAAAAAAAAAAAAAAAAAAAAAAAAAPiP////85AAAAAAAm//////YuAKj///9pbv///9QAAAAAAAAAAAAAAAAAAAAAAAAAQtP//////zMAAAAAABvz/////9I9wf///7LW////twAAAAAAAAAAAAAAAAAAAAAAADL5////////RAAAAAAAAJD///ORmP//////jmpraVcRAAAAAAAAAAAAAAAAAAAAAAAAwf//////+Z4JAAAAAAAACKuYJQA4//////8oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHX//////7AsAAAAAAAAAAAAAAAAACLs////+CYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcvb/////iDZIOSobCAAAAAAAAAAAACTG/u1TAAAAAAAAAAAAAAUHFx4gICEhIRAAAAAAUN7/////////+vHcxKWjpKWgnXFjR0PnmzFCUFxnaoSWpKnH1trv9PX19fX43BMAAAAACo////////////////////////////39///////////////////////////FEgAAAAAAAEVlltv/////////////////////////////////////////////8tKaPQEAAAAAAAAAAAAADpPNzMzM09bY3Pv/////////////////////////997ElVUfAwAAAAAAAAAAAAAAAAAAAAAAAAADBQYILUlSU1xhZmuPoqKnrMTMzc20ilUlCgAAAAAAAAAAAAA="},{"w":33,"h":44,"runs":"AAAAAAAAAAAAAAAAAIbtLwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALr/3yoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMn//88XAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJT///+/KwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGL/////+GEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJ7//////6kZJSkyIAwAAAAAAAAAAAAAAAAAAAAAAAAAAKL///////Hv9/r/8uN4AAAAAAAAAAAAAAAAAAAAAAAAAK7////////////////6hgAAAAAAAAAAAAAAAAAAAE0+R+////////r2+Pb7/////2MAAAAAAAAAAAAAAAACj////////7pkZCMwQlvE//////Y4AAAAAAAAAAAAABS4///////+/94hAGXH4fL////////FAQAAAAAAAAAALMr//////7SG///Tp3vS///u0fz///lRAAAAAAAAABSD5f//////rgsd7///pbP///tbAy1RgUUAAAAAAAAAAFf////////4HQAAbf//+f///7AAAAAAAAAAAAAAAAAAAFb////+u+D8PgABAI///////+laAAAAAAAAAAAAAAAAACnn///fPvH/ugGKrkZjTXXr///kIQAAAAAAAAAAAAAAAACi///iV////yVL/+yHgonP///7UwAAAAAAAAAAAAAAAABY5Nl7Vv///zYAwf///////7U1AAAAAAAAAAAAAAAAAAACEwcAXv//4Q4Asf//////kgAAAAAAAAAAAAAAAAAAAAAAAAAAN/7/iQAAMM//////3bYcAAAAAAAAAAAAAAAAAAAAAAAAAD9XEGeUAGv///////+/EAAAAAAAAAAAAAAAAAAAAAAAAAAAAKT/XZH////E5P//mAAAAAAAAAAAAAAAAAAAAAAAAAAAAEP//9fo//9ecv//zwAAAAAAAAAAAAAAAAAAAAAAAAAAAFX//1WC///kxv//ywAAAAAAAAAAAAAAAAAAAAAAAAAAAIn//4i4////8fv/3i8AAAAAAAAAAAAAAAAAAAAAAAAAAK////////6MNeP///upbE8UAAAAAAAAAAAAAAAAAAAAAMr/7s7///+82v/////////UFAAAAAAAAAAAAAAAAAAAAOD/6bn////////////////uEAAAAAAAAAAAAAAAAAxJk/v///////7Ix/j///////+CAAAAABRzq5RqMA1Jhdn////////0qUUAA9z/+NTExegTAAAAA7T/////3tj////////7f2MsAAAAAMT/0AUAEycAAAAABMv////////////////1FAAAAAAAPOv/ygAAAAAAAAAAAGP////////3z6Br2//sFQAAAAAj7///xgAAAAAAAAAAAAXK////120nAgAW7f/ZAAAAAAAUt///uQAAAAAAAAAAAAAtlJdQDAAAAAOs///qNAAAAAAAX///pgAAAAAAAAAAAAAAAAAAAAAAACH6///m+28AAAAAjf//pAAAAAAAAAAAAAAAAAAAAAAAAEX///5J1P+FAAAAqP//pAAAAAAAAAAAAAAAAAAAAAAAAIP///kUZP//vp2m////ngAAAAAAAAAAAAAAAAAAAAAAAcL//+EOAMn/////////pAAAAAAAAAAAAAAAAAAAAAAAB9z//6EAACzU////////6BcAAAAAAAAAAAAAAAAAAAAAD+j//9MOAAAZy///////8yYAAAAAAAAAAAAAAAAAAAAABcz///9IAAAAFLr///7uWAAAAAAAAAAAAAAAAAAAAAAAADrw//87AAAAAAl8Ty8bAAAAAAAAAAAAAAAAAAAAAAAAAAA/zeAeAAAAAAAAAAAAAAAAAAAAAAAA"},{"w":35,"h":32,"runs":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABu5vmYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApsv///+EGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHfOv/////zwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKMf///////+xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACU////////si0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKPT//////9EDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACK////////mAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIPH/////t4VXLhEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7///////08Pf94q+rLwAAAAAAAAAAAAAAAAAAAAAAJSglRej///////////////9DAAAAAAAAAAAAAAAQnrOxsrj0+fj////////////////znBsAAAAAAAAAAAAAACr///////////////////////zggCsAAAAAAAAAAAAAAAAABqf/////////////6K6WgVsyLA4AAAAAAAAAAAAAAAAAAAAAB4fV3db0//////ZIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUHJOX/////igAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC9/////8YHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkP/////tNgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGD//////2QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABD9/////+nAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMuv/////yhcAAAAAHXSNjI19VSUAAAAAAAAAAAAAAAAAAB7Z/////8ocAAAAADDZ////////8qozAAAAAAAAAAAAAAAczf/////NFwAAAAACvf///////////+okAAAAAAAAAAAAGcv/////zxwAAAAAAAC5/////////////5YAAAAAAAAAABrI/////9wfAAAAAAAAACJ9+P//////////+SgAAAAAAAAlzP/////fKAAAAAAAAAAAAABG3f//////////TAAAAAAAN+b/////7CYAAAAAAAAAAAAAAAARnP3///////+DAAAAAAB+///////oBAAAAAAAAAAAAAAAAAAASuT//////6sAAAAAAE7////sy4wEAAAAAAAAAAAAAAAAAAAAIdH/////nwAAAAAAAJT/8jQAAAAAAAAAAAAAAAAAAAAAAAAAFMj///95AAAAAAAADFhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEdP//20AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJvP/WgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWdxIAAAAAA=="},{"w":34,"h":42,"runs":"AAAAAAAAAAAAAAAAAAAAFkQzCQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABU+X//5kAAABjzc3OrxIAAAAAAAAAAAAAAAAAAAAAAAAAW//////sEQAF0/////+3BAAAAAAAAAAAAAAAAAAAAAAAAHH/////tgkAL/v/////ywQAAAAAAAAAAAAAAAAAAAAAAAASnv///SsAAGH//////0cAAAAAAAAAAAAAAAAAAAAMhDEAAE7//8ACAACJ/////+cRAAAAAAAAAAAAAAAAAAAAtP9vAACh//9NAAATzP/////aBQAAAAAAAAAAAAAAAAAARf//aAAT5v/cAABF2v/////GOQAAAAAAAAAAAAAAAAAAAJ3//1MASv//kSOK+v////+gCgAAAAAAAAAAAAAAAAAAAA/f//8wAGX//+X2////////bQAAAAAAAAAAAAAAAAAAAABr///6MYLS/////8eC9f///3kIAAAAAAAAAAAAAAAAAAAAmP//+Meyq////m0AUvr////w3MhQAAAAAAAAAAAAAAAAAHz/////X9r//4oAd//////x4P//+VgAAAAAAAAAAAAAAABl////xWj//8Qjzv5k2f//4bj///+gAAAAAAAAAAAAAAAAZv///5iA//+KQ//oc+z///////+xIAAAAAAAAAAAAAAAAF3///+l1P//lD3///////////t9BAAAAAAAAAAAAAAAAAAONnKl2/3/7zwAsfXh/v///9pGAAAAAAAAAAAAAAAAAAAAAAAAAJ3//9IlKTdRZPb///lMAQgDAAAAAAAAAAAAAAAAAAAAAABi///++/v07vv////+7uDc08muUwAAAAAAAB46EAAAAB6S7f////////////////////////+cBwAAACrl/9ITAmjh//////////r09Pb//////////////6MHAACN////n7b////urHRbSCYcKS5BamyMo7nW8///////jQAAx////////9lvEgAABypSitDV5N+SAQAABSbN/////+IAFez//////+w/MF+LwOr//////////7QXAAAn+P////+VADv////5i2gyWP//////////////////WwAADKn////IDQAP2P/4SgAAAA5wqsjV2un8/P//////uBAAAAASm6B9DwAAAE//sQAAAAAAAAAABQcXLCw/6v//xBIAAAAAAAAAAAAAAAAAdRMAAAAAAAAAAAAAAAAAAOD//2YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCDjw//+sa2svAAAAAAAAAAAAAAAAAAAAAAAAAEmAm6Sx1tv3////////4CcAAAAAAAAAAAAAAAAAAAAAAABe/f////////////////+TAAAAAAAAAAAAAAAAAAAAAAAAACSV5P/////////////7UAAAAAAAAAAAAAAAAAAAAAAAAAAAABJ3xsudmP//1+TwXQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHz//z8WHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACl//8vAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAqv/uHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbacoAAAAAMD/qwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAET/9X5naoLt/6cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAav////////+mAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACV///////uOgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8L////dNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAc1+3BHQAAAAAAAAAAAAAAAAAA"}]
+  for(let i=0;i<4;i++){
+    const {w,h,runs}=glyphs[i]
+    const mat=texture('gate-bronze-'+i,384,384,(ctx,W,H)=>{
+      const stamp=document.createElement('canvas')
+      stamp.width=w;stamp.height=h
+      const c=stamp.getContext('2d'),a=c.createImageData(w,h)
+      const data=atob(runs)
+      for(let j=0;j<data.length;j++)a.data[j*4+3]=data.charCodeAt(j)
+      c.putImageData(a,0,0)
+      const edge=ctx.createLinearGradient(0,0,0,H)
+      edge.addColorStop(0,'#594432');edge.addColorStop(.45,'#27211d');edge.addColorStop(1,'#16171a')
+      ctx.drawImage(stamp,9,10,W-20,H-20)
+      ctx.globalCompositeOperation='source-in';ctx.fillStyle=edge;ctx.fillRect(0,0,W,H)
+      ctx.globalCompositeOperation='destination-over'
+      ctx.shadowColor='#d5b687';ctx.shadowOffsetY=-5;ctx.drawImage(stamp,9,10,W-20,H-20)
+    })
+    const dx=vertical?u:u+(i-1.5)*width/4,dy=vertical?y+(1.5-i)*height/4:y
+    const sy=(vertical?height/4:height)*h/46,sx=sy*w/h
+    for(let j=0;j<4;j++)l.f(mat,dx,v+j*sy*.013,dy,sx,sy)
+  }
+}
+
+// Pedestrian lanes retain open passages. The readers and indicator lights
+// are visual approximations, independent of the route and collision logic.
+function campusReader(l,x,z,base,reverse=false){
+  const {b,o,f}=l,dir=reverse?-1:1
+  const ink=0x172629,al=0xbccac9
+  b(x,z,base+.115,.067,.077,.25,al)
+  b(x,z,base+.322,.215,.126,.36,ink)
+  b(x,z,base+.516,.232,.164,.033,0x324344)
+  const screen=texture('entry-panel',128,216,(c,w,h)=>{
+    c.fillStyle='#0e1d24';c.fillRect(0,0,w,h)
+    c.fillStyle='#344c56';c.fillRect(6,27,116,159)
+    c.strokeStyle='#8de9d7';c.lineWidth=4
+    for(let i of [-1,1])for(let j of [-1,1]){
+      c.beginPath();c.moveTo(64+i*28,106+j*47);c.lineTo(64+i*42,106+j*47);c.lineTo(64+i*42,106+j*31);c.stroke()
+    }
+    c.fillStyle='#b3dbde';c.beginPath();c.arc(64,92,16,0,Math.PI*2);c.fill()
+    c.beginPath();c.arc(64,134,26,Math.PI,2*Math.PI);c.fill()
+    c.fillStyle='#6cf6bc';c.fillRect(30,197,68,6)
+    c.fillStyle='#b4bfbf';c.beginPath();c.arc(64,14,7,0,Math.PI*2);c.fill()
+    c.fillStyle='#141e2a';c.beginPath();c.arc(64,14,5,0,Math.PI*2);c.fill()
+  })
+  f(screen,x,z+dir*.065,base+.323,.195,.337,reverse?Math.PI:0)
+  const v=z+dir*.313
+  b(x,v,base+.006,.156,.206,.02,ink)
+  for(let j=0;j<3;j++)b(x,v+dir*j*.036,base+.018,.1-j*.02,.012,.006,0xb1e5dc)
+}
+function campusLane(l,u,v,y,span=1.43,count=2){
+  const {b,o}=l
+  for(let j=0;j<count;j++){
+    const x=u+(j-(count-1)*.5)*span
+    b(x,v,y+.054,.308,1.88,.106,0x364246)
+    b(x,v,y+.555,.259,1.811,.954,0x9eafb2)
+    b(x,v,y+.997,.27,1.824,.09,0x526369)
+    b(x,v,y+1.078,.275,1.84,.086,0x203238)
+    for(const k of [-1,1]){
+      const z=v+k*.915
+      b(x,z,y+.833,.199,.032,.234,0x193337)
+      b(x,z+k*.017,y+.831,.139,.016,.035,0x43eea9)
+      b(x,z,y+.308,.202,.018,.331,0x76888d)
+      for(let r=0;r<3;r++)b(x,z+k*.011,y+.218+r*.043,.112,.01,.012,0x2d3c40)
+      b(x+k*.133,v,y+.654,.012,1.74,.057,0x344f55)
+      b(x+k*.137,v,y+1.047,.012,1.764,.016,0x8af1dd)
+      if(j+k>=0&&j+k<count){
+        b(x+.169*k,v,y+.537,.048,.715,.628,0x78a4ab)
+        b(x+.17*k,v,y+.788,.052,.711,.034,0xd5efe6)
+      }
+    }
+    campusReader(l,x,v+.409,y+1.121)
+    if(j!==0)campusReader(l,x,v-.409,y+1.121,true)
+  }
+}
+function campusFence(l,u,v,y,len){
+  const {b,o}=l
+  for(let j=0;j<=4;j++){
+    let z=v+(j/4-.5)*len
+    b(u,z,y+.491,.083,.092,.967,0xe0e3db)
+    o(ball,u,z,y+1,.112,.112,.122,0xe9e6d9)
+    b(u,z,y+.06,.359,.238,.111,0x4b5355)
+    b(u,z,y+.889,.092,.099,.081,0xd9a345)
+  }
+  for(const h of [.25,.823])b(u,v,y+h,.06,len,.059,0xf9f4e7)
+  const n=Math.ceil(len/.24)
+  for(let j=0;j<n;j++)b(u,v+((j+.5)/n-.5)*len,y+.55,.027,.035,.573,0xe6e4d9)
+}
+function campusKiosk(l,u,v,y){
+  const {b,o}=l,green=0x284a45
+  b(u,v,y+1.43,1.93,2.67,2.86,green)
+  b(u,v,y+.105,2.09,2.82,.21,0x747778)
+  b(u,v,y+2.874,2.253,3.022,.228,0x203934)
+  b(u,v,y+3.007,2.181,2.934,.052,0xaab4ad)
+  for(const k of [-1,1]){
+    curtain(l,u,v+1.35*k,y+1.902,1.68,1.312,2,1,'steel',green,.059)
+    for(let j=-1;j<=1;j++){
+      b(u+.97*k,v+j*.822,y+1.91,.034,.76,1.298,0x516d74)
+      b(u+.995*k,v+j*.822,y+2.296,.042,.788,.05,0xa0b0a8)
+    }
+    b(u,v+k*1.38,y+1.218,1.849,.177,.071,0xb6c8bf)
+  }
+  l.s('门 卫',u,v+1.36,y+.804,1.304,.459,'#253e39','#e8e1c5')
 }
 
 </script><script>
@@ -9383,9 +9529,14 @@ function southEastGate() {
     }
     b(k * 17.35, 0, 1.28, 9.01, 0.93, 2.51, cream)
     b(k * 17.35, 0, 2.57, 9.27, 1.22, 0.18, 0xc5bfb0)
-    b(k * 9.26, 0.216, 1.573, 0.346, 0.735, 2.7, 0x89908f)
-    b(k * 9.26, 0.471, 2.672, 0.396, 0.286, 0.621, metal)
-    for (let u of [7.994, 10.61]) b(k * u, 0.031, 0.988, 0.222, 1.68, 1.441, 0x878e89)
+    const lane=local(694,517)
+    campusLane(lane,k*9.351,0,.292,1.371,3)
+    b(k*9.351,0,3.337,3.468,.36,.285,metal)
+    b(k*9.351,.197,3.337,1.372,.044,.271,0x224b7d)
+    s(k>0?'入 口':'出 口',k*9.351,.231,3.337,1.183,.246,'#214778','#fffcf0')
+    for(const j of [-1,1])b(k*9.351+j*1.598,0,1.729,.076,.21,3.241,metal)
+    for(const j of [-1,1])b(k*4.766,3.84+j*1.221,.325,.093,2.427,.012,0xe3ae36)
+    b(k*2.382,5.034,.327,4.754,.119,.014,0xf4c343)
     for (let j = 0; j < 6; j++)
       o(postShape, k * (8.31 + j * 0.399), 2.947, 0.697, 0.095, 0.095, 0.927, 0xe5e4d9)
     b(k * 9.31, 2.947, 1.19, 2.27, 0.095, 0.102, ivory)
@@ -9399,7 +9550,14 @@ function southEastGate() {
     ['66', 3.394],
   ]) {
     b(-6.3, 1.411, y, 1.946, 0.18, 0.931, 0x164a80)
-    s(title, -6.3, 1.529, y, 1.81, 0.818, '#134b82', '#fffdf6')
+    const plaque=texture('cs-address-'+title,768,384,(c,w,h)=>{
+      c.fillStyle='#15427c';c.fillRect(0,0,w,h)
+      c.strokeStyle=c.fillStyle='#fffdf5';c.lineWidth=8;c.strokeRect(12,12,w-24,h-24)
+      c.textAlign='center';c.font='bold 144px "PingFang SC",sans-serif'
+      if(title==='66'){c.font='bold 72px sans-serif';c.fillText('崇 山 中 路',384,93);c.font='bold 278px Arial';c.fillText('66',384,326)}
+      else{c.fillText(title,384,213);c.font='bold 47px Arial';c.fillText('LIAONING UNIVERSITY',384,309)}
+    })
+    local(694,517).f(plaque,-6.3,1.529,y,1.892,.908)
   }
   group.angle = -0.576
   group.pitch = 0.29
@@ -9915,7 +10073,7 @@ function puheGate() {
   b(0, 0, 13.94, 37, 4.5, 2.85, c)
   b(0, 0, 15.43, 37.6, 4.8, 0.29, 0xd09a76)
   f(gateBrick(), 0, 2.276, 13.94, 33, 2.85, 0, 12, 1)
-  s('辽 宁 大 学', 0, 2.335, 14.04, 13.76, 2.38, 'transparent', '#281e27')
+  campusLetters(local(707,372,-Math.PI/2),0,2.328,13.939,14.78,2.56)
   const gateFront = local(707, 372, -Math.PI / 2)
   for (const k of [-1, 1]) {
     for (let j = 0; j < 3; j++) {
@@ -9941,9 +10099,21 @@ function puheGate() {
   for (let i = -4; i <= 4; i++) b(i * 1.65, 2.68, 12.61, 0.27, 0.61, 0.23, 0x54433e)
   puheWelcome()
   square(706, 371, 13, 30)
-  for (let j = -4; j <= 4; j++) {
-    b(j * 2.22, 4.48, 0.8, 0.36, 0.36, 1.05, 0x3b5568)
-    b(j * 2.22, 4.48, 1, 0.37, 0.37, 0.18, 0xfefbf0)
+  for(const k of [-1,1]){
+    campusKiosk(gateFront,k*7.974,-.818,.307)
+    campusFence(gateFront,k*6.643,.922,.277,9.34)
+    campusFence(gateFront,k*2.759,1.514,.282,9.99)
+    campusLane(gateFront,k*4.705,.524,.298,1.438,3)
+    for(let j=0;j<3;j++){
+      const u=k*(10.7+j*2.35)
+      f(gateBrick(),u,1.569,7.136,1.074,10.04,0,.44,3.5)
+    }
+    for(let j=0;j<3;j++){
+      const u=k*(.76+j*.773)
+      b(u,4.48,.808,.303,.303,1.046,0x354e57)
+      b(u,4.48,1.114,.31,.31,.115,0xe8e2cb)
+      b(u,4.48,1.35,.318,.318,.046,0xb7bebe)
+    }
   }
   end()
   schoolMotto()
@@ -13999,6 +14169,20 @@ function smallEastGate() {
     }
   }
   b(-5.386, 0.046, 3.573, 2.668, 0.854, 0.247, metal)
+  for(const k of [-1,1])campusReader(l,-5.386+k*1.158,.411,1.674)
+  b(-5.386,.468,3.546,2.533,.094,.342,0x303f3c)
+  l.s('人 行 通 道',-5.386,.522,3.541,2.079,.308,'#243f3d','#ffebc1')
+  b(-9.267,8.364,3.298,3.846,.719,.094,0x4f625e)
+  b(-9.267,8.284,1.325,2.933,.425,.131,0xf6f2df)
+  for(let i=0;i<3;i++)b(5.457,-.08,.649+i*.865,1.382,2.134,.034,0xb8bcb4)
+  b(5.457,-.08,.428,1.51,2.252,.482,0x858b88)
+  for(const k of [-1,1]){
+    b(1.41+k*1.16,-3.471,1.971,.052,2.391,1.182,0x567781)
+    for(let j of [-1,0,1])b(1.41+k*1.201,-3.471+j*1.19,1.971,.067,.066,1.214,metal)
+  }
+  b(1.41,-1.876,1.245,2.247,.389,.095,0xb9bfba)
+  b(1.41,-1.765,2.745,2.536,.744,.099,metal)
+  campusFence(l,-3.708,5.135,.306,8.894)
   for (let j = 0; j < 7; j++) {
     o(cone, 2.711, 3.73 + 2.111 * j, 0.738, 0.426, 0.426, 0.968, 0xcd4930)
     o(postShape, 2.711, 3.73 + 2.111 * j, 0.68, 0.269, 0.269, 0.161, 0xeee7cf)
@@ -14310,13 +14494,13 @@ const WALK_LANDMARKS = [
     '网球场': [432,428,-5,-.087],
     '宿舍区球场': [337,193,0],
     '西南门': [337,536.2,0,.262],
-    '东南门': [694,524,0],
-    '小东门': [841,353,-90],
+    '东南门': [694,528,0,.158,71],
+    '小东门': [844,353,-90,.125,81],
   },
   {
-    '正门': [735,388.61,-70.5,.154],
+    '正门': [735,390,-63.31,.195,58],
     '校训石': [740.715,372,-90,-.049],
-    '小东门': [559.116,256.982,-95.902],
+    '小东门': [563,257,-85.944,.066,60],
     '图书馆前草坪': [409,372,-90,.116],
     '中央大草坪': [520,372,-90],
     '正门花园': [647,372,-90],
@@ -14622,7 +14806,7 @@ function walkingGround(index,source=walkingGeometry()) {
   const inRange=(x,z)=>x>x0+.2&&z>z0+.2&&x<x0+width/scale-.4&&z<z0+height/scale-.4
   const {doors,entryByName}=walkDoorGroups(index),stops=new Map()
   const walkOrientation=a=>Math.atan2(-Math.sin(a*Math.PI/180),Math.cos(a*Math.PI/180))
-  for(const [name,[x,z,a,pitch=.065]] of Object.entries(WALK_LANDMARKS[index]))stops.set(name,{x,z,yaw:walkOrientation(a),pitch})
+  for(const [name,[x,z,a,pitch=.065,fov=68]] of Object.entries(WALK_LANDMARKS[index]))stops.set(name,{x,z,yaw:walkOrientation(a),pitch,fov})
   for(const [name,[owner,x,z,a,pitch]] of Object.entries(WALK_VISTAS[index]))
     stops.set(name,{owner,x,z,yaw:walkOrientation(a),pitch})
   function polygonFill(points,type,y=0) {
