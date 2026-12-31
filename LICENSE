@@ -1,0 +1,27 @@
+辽大漫游（myLNU）许可声明
+Copyright © 2026 Wilson Li
+https://github.com/liyundi256/liyundi256.github.io
+
+本声明仅适用于本仓库已公开的辽大漫游项目（mylnu.html、buildings.html、cs-auditorium.webp 和 lnu4k/）中 Wilson Li 有权授权的部分。个人主页、未公开的 Blender 工程及其他未发布文件不在授权范围内。
+
+1. 三维场景与视觉素材
+
+项目中的原创三维场景、模型数据、贴图及渲染图采用 Creative Commons 署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）。
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans
+
+欢迎非商业分享和二次创作。公开分享时，请以合理方式署名 Wilson Li，保留原项目链接和许可信息，注明所作修改。公开分享改编作品时须遵守相同方式共享条款。
+
+2. 软件代码
+
+项目中的原创程序代码采用 PolyForm Noncommercial License 1.0.0，完整条款见
+https://polyformproject.org/licenses/noncommercial/1.0.0
+https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html
+
+Required Notice: Copyright © 2026 Wilson Li — myLNU (https://github.com/liyundi256/liyundi256.github.io)
+
+分发代码或其修改版本时，请一并提供许可条款或其网址，并保留上述 Required Notice 声明。
+
+3. 第三方权利和其他用途
+
+Three.js 适用其自身的 MIT 许可证，详见 THREE-LICENSE.txt。校徽、校名标识及其他第三方素材的权利归各自权利人所有，本声明不授予相关权利。
+各部分具体授权范围以相应许可协议原文为准。超出许可范围的商业使用，请事先联系 Wilson Li 获取单独授权。法律另有规定的除外。
